@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Bumbi Quiz</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="quiz.js" defer></script>
+
+  <style>
+    /* --- Grundlayout --- */
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f9f9f9, #e0f7fa);
+      color: #333;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* --- Hauptcontainer --- */
+    main {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      width: 92%;
+      max-width: 700px;
+      height: 90vh; /* bleibt im sichtbaren Bereich */
+      padding: 0.8rem;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* --- Überschriften --- */
+    h1 {
+      background-color: #4db6ac;
+      color: white;
+      padding: 0.6rem;
+      margin: 0;
+      width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      font-size: 1.4rem;
+    }
+
+    h2 {
+      color: #00796b;
+      margin: 0.2rem 0;
+      font-size: 1.1rem;
+    }
+
+    h3 {
+      font-style: italic;
+      color: #555;
+      margin: 0.2rem 0;
+      font-size: 1rem;
+    }
+
+    /* --- Bildgestaltung --- */
+    img, video {
+      max-height: 58vh; /* größer als vorher */
+      width: auto;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover, video:hover {
+      transform: scale(1.03);
+    }
+
+    /* --- Buttons --- */
+    button {
+      margin: 0.4rem;
+      padding: 0.8rem 1.4rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background-color: #009688;
+      color: white;
+      transition: all 0.2s ease;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      min-width: 140px;
+    }
+
+    button:hover {
+      background-color: #00796b;
+      transform: translateY(-2px);
+    }
+
+    /* --- Sektionen --- */
+    #Start, #fragen, #Ende {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    /* --- Mobile Ansicht --- */
+    @media (max-width: 600px) {
+      main {
+        height: 92vh;
+        padding: 0.5rem;
+      }
+
+      h1 {
+        font-size: 1.2rem;
+        padding: 0.5rem;
+      }
+
+      h2 {
+        font-size: 1rem;
+      }
+
+      h3 {
+        font-size: 0.9rem;
+      }
+
+      img, video {
+        max-height: 65vh; /* nutzt auf Handy mehr Platz */
+      }
+
+      button {
+        font-size: 1rem;
+        padding: 1rem 1.6rem;
+        min-width: 150px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>Hallo Bumbifan!</h1>
+    <h2 id="Spielername">Unbekannt</h2>
+
+    <img id="bild1" src="Bumbi.jpeg" alt="Sir Bumbelot, steht's zu Ihren Diensten!">
+    <video id="vid" src="BumbiGewonnen.mp4" style="display: none;" autoplay muted loop playsinline>Hurrah!!!</video>
+    <h3 id="bumbelot">Sir Bumbelot, alias Handwerksbumbi</h3>
+
+    <div id="Start">
+      <button id="nameAndern">Spielernamen ändern</button>
+      <button id="spielStart">Teste dein Bumbiwissen</button>
+    </div>
+
+    <div id="fragen" style="display: none;">
+      <h4 id="frage">1 2 oder 3</h4>
+      <button id="A">1</button>
+      <button id="B">2</button>
+      <button id="C">3</button>
+      <button id="D">4</button>
+    </div>
+
+    <div id="Ende" style="display: none;">
+      <p>Du hast <span id="span1"></span> von <span id="span2"></span> Punkten erreicht!</p>
+      <p id="grat"></p>
+    </div>
+    <button id="neustart" style="display: none;">Erneut spielen!</button>
+  </main>
+</body>
+</html>
